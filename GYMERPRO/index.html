@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymER AI - Context-Aware Fitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="root">
+    
+    <header class="glass-header">
+        <h1 class="logo" id="nav-logo">gymER AI</h1>
+        <nav>
+            <a id="nav-home" class="nav-link">Home</a>
+            <a id="nav-dashboard" class="nav-link">Dashboard</a>
+            <a id="nav-login" class="glass-button">Log In / Sign Up</a>
+            <a id="nav-logout" class="nav-link" style="display:none;">Logout</a>
+            <span id="user-greeting" class="user-greeting"></span>
+        </nav>
+    </header>
+
+    <!-- LANDING PAGE -->
+    <div id="page-landing" class="page-container">
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Fitness that Adapts to <span class="highlight">You</span></h1>
+                <p class="hero-sub">
+                    Your sleep, your stress, your weather. Our AI coach builds the perfect workout
+                    for your current state in real-time.
+                </p>
+                <button class="glass-button large" id="landing-get-started">Try the Prototype</button>
+            </div>
+
+            <!-- Decorative spinning logo -->
+            <div class="hero-3d-container">
+                <div class="spin-oval">
+                    <img
+                        src="Gemini_Generated_Image_kzbzlmkzbzlmkzbz.jpg"
+                        alt="GymER AI Rotating Logo"
+                        class="spin-image-oval"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="glass-panel feature-card">
+                <h3>🧠 Context Awareness</h3>
+                <p>GymER adapts to your sleep, stress, and environment instead of giving generic plans.</p>
+            </div>
+            <div class="glass-panel feature-card">
+                <h3>🤖 AI Powered</h3>
+                <p>Powered by Gemini 2.5 Flash to generate medically-aware, logically consistent workouts.</p>
+            </div>
+            <div class="glass-panel feature-card">
+                <h3>💾 Client-Side Database</h3>
+                <p>Uses LocalStorage as a "client-side database" to persist your session history without needing a backend.</p>
+            </div>
+        </section>
+
+        <section class="glass-panel how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <h4>Input Context</h4>
+                    <p>Set sleep quality, stress level, and current weather using the simulator.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <h4>Describe Your Needs</h4>
+                    <p>Use "Specific Focus" and "Session Intent" to explain what you want from today’s workout.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <h4>AI Generation</h4>
+                    <p>The AI coach creates a tailored plan with at least 5 exercises and an explanation.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- LOGIN / SIGNUP PAGE -->
+    <div id="page-login" class="page-container" style="display: none;">
+        <div class="login-wrapper">
+            <div class="glass-panel login-box">
+                <h2>Account Access</h2>
+                <p class="small-text" style="margin-bottom: 15px;">
+                    Prototype mode: accounts are stored in your browser using
+                    <strong>LocalStorage</strong> (a simple "client-side database").
+                </p>
+
+                <div class="auth-toggle">
+                    <button id="tab-login" class="auth-toggle-btn active">Log In</button>
+                    <button id="tab-signup" class="auth-toggle-btn">Sign Up</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="glass-button" style="width: 100%;">Log In</button>
+                </form>
+
+                <!-- SIGNUP FORM -->
+                <form id="signup-form" style="display:none;">
+                    <div class="input-group">
+                        <label for="signup-name">Name</label>
+                        <input id="signup-name" type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-email">Email</label>
+                        <input id="signup-email" type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="glass-button" style="width: 100%;">Create Account</button>
+                </form>
+
+                <p id="auth-message" class="small-text" style="margin-top: 15px; min-height: 1.2em;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="page-dashboard" class="page-container" style="display: none;">
+        <main class="dashboard-grid">
+
+            <!-- LEFT: Context controls (only visible for Gym AI) -->
+            <div class="dashboard-col-left">
+                <section class="glass-panel" id="context-panel">
+                    <div class="panel-header">
+                        <h3>🎛️ Context & Request</h3>
+                    </div>
+                    <p class="small-text">Use the simulator and text fields to describe your current state.</p>
+                    
+                    <div class="simulator-controls">
+                        <div class="control-group">
+                            <label>Sleep Quality</label>
+                            <select id="sim-sleep">
+                                <option value="Good (8 hours)">🟢 Good (8h)</option>
+                                <option value="Okay (6 hours)">🟡 Okay (6h)</option>
+                                <option value="Poor (4 hours)">🔴 Poor (4h)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Stress Level</label>
+                            <select id="sim-stress">
+                                <option value="Low">🟢 Low</option>
+                                <option value="High">🔴 High</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Weather</label>
+                            <select id="sim-weather">
+                                <option value="Sunny">☀️ Sunny</option>
+                                <option value="Rainy">🌧️ Rainy</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Primary Goal</label>
+                            <select id="sim-goal">
+                                <option value="Strength">🏋️ Strength</option>
+                                <option value="Cardio">🏃 Cardio</option>
+                                <option value="Recovery">🧘 Recovery</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Specific Focus (Optional)</label>
+                            <input type="text" id="sim-focus" placeholder="e.g., Glutes, Core, 'No jumping'...">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Session Intent / Notes</label>
+                            <textarea id="sim-intent" placeholder="E.g., 'Light session before exam', 'Prep for 5-a-side match, hamstrings feel tight'"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT: Icon-based dashboard sections -->
+            <div class="dashboard-col-right">
+
+                <!-- Top welcome + action icons + motivation -->
+                <section class="glass-panel dashboard-top">
+                    <div class="dashboard-top-header">
+                        <div>
+                            <h4 class="small-heading">Welcome back</h4>
+                            <h2 id="display-date">...</h2>
+                            <p id="user-welcome" class="small-text"></p>
+                        </div>
+                        <div class="mini-stats">
+                            <div class="mini-stat">
+                                <span class="mini-label">Sessions</span>
+                                <span class="mini-value" id="stat-total-sessions">0</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="mini-label">Last Type</span>
+                                <span class="mini-value" id="stat-last-category">–</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="motivation-card">
+                        <div id="motivation-text" class="motivation-text">
+                            Loading motivation...
+                        </div>
+                        <button id="btn-new-quote" class="link-button">
+                            New quote
+                        </button>
+                    </div>
+
+                    <div class="dashboard-actions">
+                        <button class="action-card active" data-target="section-workout">
+                            <div class="action-icon">🏋️</div>
+                            <div class="action-text">
+                                <div class="action-title">Gym AI</div>
+                                <div class="action-sub">Generate workout</div>
+                            </div>
+                        </button>
+                        <button class="action-card" data-target="section-meal">
+                            <div class="action-icon">🍽️</div>
+                            <div class="action-text">
+                                <div class="action-title">Cook AI</div>
+                                <div class="action-sub">Meal plans</div>
+                            </div>
+                        </button>
+                        <button class="action-card" data-target="section-gym">
+                            <div class="action-icon">📍</div>
+                            <div class="action-text">
+                                <div class="action-title">Gym Map</div>
+                                <div class="action-sub">Find nearby gym</div>
+                            </div>
+                        </button>
+                        <button class="action-card" data-target="section-insights">
+                            <div class="action-icon">📊</div>
+                            <div class="action-text">
+                                <div class="action-title">Insights</div>
+                                <div class="action-sub">Stats & calendar</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- SECTION: Workout + History -->
+                <section id="section-workout" class="dash-section active">
+                    <section class="glass-panel workout-result-card">
+                        <div class="workout-header-row">
+                            <div>
+                                <h4 style="color:#666; font-weight:400; margin-bottom:0;">Today's Workout</h4>
+                            </div>
+                            <div id="category-badge" class="badge badge-gray">Pending</div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div id="ai-loading" style="display: none;">
+                            <p>Analyzing context... contacting Gemini AI...</p>
+                            <div class="loader"></div>
+                        </div>
+
+                        <div id="ai-result-content">
+                            <p class="placeholder-text">
+                                Adjust context on the left, describe your intent, and click "Generate".
+                            </p>
+                        </div>
+
+                        <button id="btn-generate" class="glass-button large" style="width: 100%; margin-top: 20px;">
+                            Generate Context-Aware Plan
+                        </button>
+                    </section>
+
+                    <section class="glass-panel" id="history-panel">
+                        <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center;">
+                            <h3>📜 Session History</h3>
+                            <button id="btn-clear-history" class="link-button">Clear</button>
+                        </div>
+                        <p class="small-text">
+                            Stored using LocalStorage – history is saved per user account in a client-side database.
+                        </p>
+                        <div id="history-list"></div>
+                    </section>
+                </section>
+
+                <!-- SECTION: Cook AI – Meal Planner -->
+                <section id="section-meal" class="dash-section">
+                    <section class="glass-panel" id="meal-panel">
+                        <div class="panel-header">
+                            <h3>🍽️ Cook AI – Smart Meal Planner</h3>
+                        </div>
+                        <p class="small-text">
+                            Tell the AI what food you have at home, your goals, and how long you want the plan to run.
+                        </p>
+
+                        <div class="control-group">
+                            <label>Foods you have at home</label>
+                            <textarea id="meal-pantry" placeholder="e.g., chicken breast, rice, beans, plantain, eggs, oats..."></textarea>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Meal goal</label>
+                            <select id="meal-goal">
+                                <option value="fat loss">Fat loss / cutting</option>
+                                <option value="muscle gain">Muscle gain / bulking</option>
+                                <option value="maintenance">Maintenance / balanced health</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Plan duration</label>
+                            <select id="meal-duration">
+                                <option value="7 days">1 week</option>
+                                <option value="30 days">1 month</option>
+                                <option value="90 days">3 months</option>
+                                <option value="365 days">1 year (high-level structure)</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Extra notes (optional)</label>
+                            <input type="text" id="meal-notes" placeholder="e.g., lactose-free, Nigerian style meals, low budget...">
+                        </div>
+
+                        <div class="meal-buttons-row">
+                            <button id="btn-meal-generate" class="glass-button" style="flex: 2;">
+                                Generate Meal Plan
+                            </button>
+                            <button id="btn-meal-download" class="glass-button outline" style="flex: 1;">
+                                Download PDF
+                            </button>
+                        </div>
+
+                        <div id="meal-loading" style="display:none; margin-top:10px;">
+                            <p>Building your meal plan...</p>
+                            <div class="loader"></div>
+                        </div>
+
+                        <div id="meal-result" class="meal-result small-text" style="margin-top:10px;"></div>
+                    </section>
+                </section>
+
+                <!-- SECTION: Nearby Gym Finder -->
+                <section id="section-gym" class="dash-section">
+                    <section class="glass-panel" id="gym-panel">
+                        <div class="panel-header">
+                            <h3>📍 Nearby Gym Finder</h3>
+                        </div>
+                        <p class="small-text">
+                            Enter your area or postcode to see gyms nearby on the map.
+                        </p>
+
+                        <div class="control-group">
+                            <label>Your area / postcode</label>
+                            <input type="text" id="gym-location" placeholder="e.g., Luton LU1, London SE1, Lagos Island...">
+                        </div>
+
+                        <button id="btn-gym-search" class="glass-button" style="width: 100%; margin-top: 10px;">
+                            Show Gyms on Map
+                        </button>
+
+                        <div id="gym-map-wrapper" class="gym-map-wrapper">
+                            <!-- Map iframe will be injected here -->
+                        </div>
+                    </section>
+                </section>
+
+                <!-- SECTION: Insights (Chart + Calendar) -->
+                <section id="section-insights" class="dash-section">
+                    <section class="glass-panel" id="insights-panel">
+                        <div class="panel-header">
+                            <h3>📊 Training Insights</h3>
+                        </div>
+
+                        <!-- Chart -->
+                        <div class="chart-container">
+                            <h4 class="small-heading">Session Types</h4>
+
+                            <div class="chart-row">
+                                <span class="chart-label">Strength</span>
+                                <div class="chart-bar-bg">
+                                    <div id="chart-strength" class="chart-bar"></div>
+                                </div>
+                                <span id="chart-strength-count" class="chart-count">0</span>
+                            </div>
+
+                            <div class="chart-row">
+                                <span class="chart-label">Cardio</span>
+                                <div class="chart-bar-bg">
+                                    <div id="chart-cardio" class="chart-bar"></div>
+                                </div>
+                                <span id="chart-cardio-count" class="chart-count">0</span>
+                            </div>
+
+                            <div class="chart-row">
+                                <span class="chart-label">Recovery</span>
+                                <div class="chart-bar-bg">
+                                    <div id="chart-recovery" class="chart-bar"></div>
+                                </div>
+                                <span id="chart-recovery-count" class="chart-count">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Calendar -->
+                        <div class="calendar-container">
+                            <h4 class="small-heading">Workout Calendar</h4>
+                            <div class="calendar-header">
+                                <button id="cal-prev" class="link-button">‹</button>
+                                <span id="cal-month-label"></span>
+                                <button id="cal-next" class="link-button">›</button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="cal-day-name">Mon</div>
+                                <div class="cal-day-name">Tue</div>
+                                <div class="cal-day-name">Wed</div>
+                                <div class="cal-day-name">Thu</div>
+                                <div class="cal-day-name">Fri</div>
+                                <div class="cal-day-name">Sat</div>
+                                <div class="cal-day-name">Sun</div>
+                                <div id="calendar-days" class="calendar-days"></div>
+                            </div>
+                            <p id="cal-selected-info" class="small-text" style="margin-top:8px;"></p>
+                        </div>
+                    </section>
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- DASHBOARD FOOTER -->
+        <div class="dashboard-footer">
+            <p>GymER AI Prototype • Client-side only • v1.0 • Built for academic demonstration</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
